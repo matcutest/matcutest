@@ -212,3 +212,12 @@ jobs:
             profile('bobyqa', 'small', 'seq', 'b', opt);
             profile('lincoa', 'small', 'seq', 'l', opt);
             profile('cobyla', 'small', 'seq', 'n', opt);
+            mkdir(fullfile(root_dir, 'matcutest.compiled'));
+            copyfile('./testdata', fullfile(root_dir, 'matcutest.compiled'));
+
+      - name: Store artifacts
+        uses: actions/upload-artifact@v7.0.0
+        with:
+          name: ${{ matrix.os }}.${{ matrix.matlab }}.${{ matrix.list }}
+          path: |
+            matcutest.compiled
